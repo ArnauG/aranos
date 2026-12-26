@@ -1,0 +1,26 @@
+# ARANos
+
+> Aplicació web gratuïta, en català, per aprendre a fer l'anàlisi sintàctica d'oracions simples. L'usuari respon preguntes sobre un sintagma i l'eina li indica quina funció fa.
+
+L'ARANos no analitza oracions automàticament ni tracta oracions compostes. Creat per Arnau Güell Soler i Anna Godoy López (2015). Contacte: info@ccdeltae.cat
+
+## Pàgines
+
+- [Eina d'anàlisi](https://aranos.cat/): preguntes guiades i preguntes freqüents
+- [Guia de funcions sintàctiques](https://aranos.cat/funcions.html): definició, exemple i manera de reconèixer cada funció
+- [Centres que l'utilitzen](https://aranos.cat/colaboradors.html)
+
+## Funcions que identifica
+
+- [Subjecte (Subj.)](https://aranos.cat/funcions.html#subjecte): El subjecte és el sintagma que concorda amb el verb en persona i nombre. En una oració activa sol ser qui fa l’acció.
+- [Subjecte pacient (Subj. pacient)](https://aranos.cat/funcions.html#subjecte-pacient): El subjecte pacient és el subjecte d’una oració passiva. Concorda amb el verb, però no fa l’acció: la rep.
+- [Complement directe (CD)](https://aranos.cat/funcions.html#complement-directe): El complement directe completa el significat d’un verb transitiu. Normalment no porta preposició, però en alguns casos va introduït per «a», com davant dels pronoms personals forts («m’ha vist a mi»).
+- [Complement indirecte (CI)](https://aranos.cat/funcions.html#complement-indirecte): El complement indirecte indica el destinatari de l’acció. Va introduït per la preposició «a».
+- [Complement de règim verbal (CRV)](https://aranos.cat/funcions.html#complement-de-regim-verbal): El complement de règim verbal va introduït per una preposició que el verb exigeix, com «adonar-se de», «acostumar-se a» o «pensar en».
+- [Complement circumstancial (CC)](https://aranos.cat/funcions.html#complement-circumstancial): El complement circumstancial expressa una circumstància de l’acció: quan, on, com, amb què, per què... Pot ser un adverbi, un sintagma nominal o un sintagma amb preposició.
+- [Atribut (Atr.)](https://aranos.cat/funcions.html#atribut): L’atribut diu com és o què és el subjecte a través d’un verb copulatiu: «ser», «estar» o «semblar». L’ARANos també hi inclou «resultar».
+- [Complement predicatiu (C. pred.)](https://aranos.cat/funcions.html#complement-predicatiu): El complement predicatiu diu com és o com està el subjecte o el complement directe, però amb un verb que no és copulatiu.
+- [Complement agent (C. agent)](https://aranos.cat/funcions.html#complement-agent): El complement agent indica qui fa l’acció en una oració passiva. Va introduït per la preposició «per».
+- [Complement del nom (CN)](https://aranos.cat/funcions.html#complement-del-nom): El complement del nom acompanya un nom i en concreta el significat. Pot ser un adjectiu («un cotxe verd») o un sintagma amb preposició.
+- [Complement de l’adjectiu (C. adj.)](https://aranos.cat/funcions.html#complement-de-l-adjectiu): El complement de l’adjectiu completa el significat d’un adjectiu. Va introduït per una preposició.
+- [Aposició (Ap.)](https://aranos.cat/funcions.html#aposicio): L’aposició és un nom o un sintagma nominal que acompanya un altre nom sense cap preposició i l’explica o l’especifica.

@@ -1,215 +1,230 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ca">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta http-equiv="CACHE-CONTROL" content="NO-CACHE">
-    <meta http-equiv="CONTENT-LANGUAGE" content="es-ca">
-    <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
-    <meta name="COPYRIGHT" content="&copy; www.aranos.cat 2015">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Anàlisi sintàctica - Identifica els complements de les oracions simples - Aplicació de referència per a l'anàlisi d'oracions simples - ARANos">
-    <meta name="author" content="AnNa Godoy López">
-    <meta name="KEYWORDS" content="anàlisi sintàctica, analisi sintactica, oracions, complement,complement directe,complement indirecte,complement circumstancial,circumstancial,complement del nom,aposicio,oracio">
-    <title>Anàlisi sintàctica d'oracions simples - Identifica els complements de les oracions simples</title>
-    
-    <link href="css/bootstrap.min.css" rel="stylesheet">
-    
-    <link href="css/freelancer.css" rel="stylesheet">
-    
-    <link href="font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
-    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
-    <link href="https://fonts.googleapis.com/css?family=Lato:400,700,400italic,700italic" rel="stylesheet" type="text/css">
- 
-
-    <!--[if lt IE 9]>
-        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
-        <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
-    <![endif]-->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anàlisi sintàctica d’oracions simples en català | ARANos</title>
+  <meta name="description" content="Respon unes preguntes sobre un sintagma i descobreix quina funció sintàctica fa: subjecte, CD, CI, CC, CRV, atribut i més. Eina gratuïta en català.">
+  <link rel="canonical" href="https://aranos.cat/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ARANos">
+  <meta property="og:locale" content="ca_ES">
+  <meta property="og:title" content="Anàlisi sintàctica d’oracions simples en català | ARANos">
+  <meta property="og:description" content="Respon unes preguntes sobre un sintagma i descobreix quina funció sintàctica fa: subjecte, CD, CI, CC, CRV, atribut i més. Eina gratuïta en català.">
+  <meta property="og:url" content="https://aranos.cat/">
+  <meta property="og:image" content="https://aranos.cat/img/compartir.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ARANos, anàlisi sintàctica d'oracions simples">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#1f3fd0">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/aranos.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://aranos.cat/#web",
+      "url": "https://aranos.cat/",
+      "name": "ARANos",
+      "inLanguage": "ca",
+      "description": "Aplicació web de referència per a l'anàlisi d'oracions simples en català."
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://aranos.cat/#app",
+      "url": "https://aranos.cat/",
+      "name": "ARANos",
+      "isPartOf": {
+        "@id": "https://aranos.cat/#web"
+      },
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Qualsevol navegador web",
+      "inLanguage": "ca",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      "description": "Eina interactiva que, a partir d'un seguit de preguntes, ajuda a determinar la funció sintàctica d'un sintagma dins d'una oració simple.",
+      "featureList": [
+        "Subjecte",
+        "Subjecte pacient",
+        "Complement directe",
+        "Complement indirecte",
+        "Complement de règim verbal",
+        "Complement circumstancial",
+        "Atribut",
+        "Complement predicatiu",
+        "Complement agent",
+        "Complement del nom",
+        "Complement de l’adjectiu",
+        "Aposició"
+      ],
+      "about": "Anàlisi sintàctica d'oracions simples en català",
+      "learningResourceType": "Eina interactiva",
+      "creator": [
+        {
+          "@type": "Person",
+          "name": "Arnau Güell Soler"
+        },
+        {
+          "@type": "Person",
+          "name": "Anna Godoy López"
+        }
+      ],
+      "image": "https://aranos.cat/img/compartir.png"
+    }
+  ]
+}
+  </script>
 </head>
-<body id="page-top" class="index">
-    <noscript>Aquesta pàgina necessita tenir habilitada l'execució de javascript</noscript>
-    <nav class="navbar navbar-default navbar-fixed-top">
-        <div class="container">
-            <div class="navbar-header page-scroll">
-                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1">
-                    <span class="sr-only">Toggle navigation</span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                </button>
-                <a class="navbar-brand" href="#page-top">Comença l'anàlisi</a>
-            </div>
-            <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
-                <ul class="nav navbar-nav navbar-right">
-                    <li class="hidden">
-                        <a href="#page-top"></a>
-                    </li>
-                    <li class="page-scroll">
-                        <a href="#aranos">ARANos</a>
-                    </li>     
-                    <li class="page-scroll">
-                        <a href="#tutorial">Tutorial</a>
-                    </li>              
-                    <li class="page-scroll">
-                        <a href="#about">Què has de saber?</a>
-                    </li>
-                    <li class="page-scroll">
-                        <a href="#contact">Contacta</a>
-                    </li>
-                    <li class="page-scroll">
-                        <a href="colaboradors.html">Ells ja l'utiltzen!</a>
-                    </li>
-                    
-                </ul>
-            </div>
-        </div>
-    </nav>
-    <header>
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-12">
-                    <div class="intro-text">
-                        <h1 class="name">Anàlisi sintàctica</h1>
-                        <hr class="star-light">
-                        <div class="multimedia-aranos embed-responsive embed-responsive-4by3">
-                            <iframe width="420" src="https://www.youtube.com/embed/G-ZgqBuBvsw" frameborder="0" allowfullscreen></iframe></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-    </header>
-    <section id="aranos">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-12 text-center">
-                    <h2>ARANos</h2>
-                    <h3>Respon per començar l'anàlisi</h3>
-                    <hr class="star-primary">
-                    <h3 id="preguntes"></h3>
-                </div>
-            </div>
-
-            <div id="opcions" class="row text-center">
-
-            </div>
-            <div id="accions" class="row">
-                <div class="form-group col-xs-12">
-                    <button id="inici" class="btn btn-success btn-lg">Inici</button>
-                    <button id="anterior" class="btn btn-success btn-lg">Anterior</button>
-                </div>
-            </div>
-        </div>
-    </section>
-    <section class="success" id="tutorial">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-12 text-center">
-                    <h2>Vídeo tutorial</h2>
-                    <hr class="star-light">
-                    <div class="multimedia-aranos embed-responsive embed-responsive-4by3">
-                        <iframe src="https://player.vimeo.com/video/124859453" width="500" height="400" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <section id="about">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-12 text-center">
-                    <h2>Què has de saber?</h2>
-                    <hr class="star-primary">
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-lg-4 col-lg-offset-2">
-                    <p>L’ARANos (aplicació web de referència per a l’anàlisi d’oracions simples) és una pàgina web útil per a l’anàlisi i la determinació de les funcions sintàctiques dels elements d’una oració simple. </p>
-                </div>
-                <div class="col-lg-4">
-                    <p>Consisteix en el fet de respondre un seguit de preguntes relaciones amb el sintagma que es vol analitzar prement l’opció que més s’ajusti al nostre cas concret —a sota de cada pregunta hi ha dues o més respostes possibles, i cal prémer a sobre de la que considerem que és l’adequada per passar a la pantalla següent—. Aquest procés es repeteix diverses vegades fins arribar a l’opció final, en què se’ns indica quina funció té el sintagma que estudiem. </p>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-lg-4 col-lg-offset-2">
-                    <p>La llista de funcions que ens permet detectar l’ARANos web són les següents: <strong>complement de règim verbal (CRV)</strong>, <strong>complement circumstancial (CC)</strong>, <strong>complement agent (C. agent)</strong>, <strong>complement indirecte (CI)</strong>, <strong>complement directe (CD)</strong>, <strong>atribut (Atr.)</strong>, <strong>complement del nom (CN)</strong>, <strong>complement de l’adjectiu (C. adj.)</strong>, <strong>aposició (Ap.)</strong>, <strong>subjecte (Subj.)</strong>, <strong>subjecte pacient (Subj. pacient)</strong> i <strong>complement predicatiu (C. pred.) de subjecte i de complemente directe.</strong>.</p>
-                </div>
-                <div class="col-lg-4">
-                    <p>Els coneixements previs necessaris per poder utilitzar l’ARANos són aquells que ens permetin distingir les diferents categories lèxiques existents (nom, determinant, adjectiu, pronom, adverbi, verb i conjunció). A més a més, caldrà saber diferenciar els verbs transitius dels intransitius, o emprar un diccionari com a eina complementària per poder-ho determinar en cas de dubte. També és convenient saber distingir les oracions passives de les actives, i conèixer la manera de transformar una frase d'una veu a l’altra.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-    <section class="success" id="contact">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-12 text-center">
-                    <h2>Contacta</h2>
-                    <hr class="star-light">
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-lg-8 col-lg-offset-2 text-center">
-                    <p>Tens algun dubte o suggeriment? Escriu-nos a <strong>info@ccdeltae.cat</strong>.</p>
-                    <a href="mailto:info@ccdeltae.cat" class="btn btn-outline btn-lg"><i class="fa fa-envelope"></i> Envia'ns un correu</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer class="text-center">
-        <div class="footer-above">
-            <div class="container">
-                <div class="row">
-                    <div class="footer-col col-md-6">
-                        <h3>Difon el coneixement</h3>
-                        <ul class="list-inline">
-                            <li>
-                                <a href="https://www.facebook.com/sharer/sharer.php?u=www.aranos.cat" target="_blank"  class=" btn-social btn-outline"><i class="fa fa-fw fa-facebook"></i></a>
-                            </li>
-                            <li>
-                                <a href="https://plusone.google.com/_/+1/confirm?hl=en&url=http%3A%2F%2Fwww.aranos.cat" class="g-plus btn-social btn-outline" data-action="share"><i class="fa fa-fw fa-google-plus"></i></a>
-                            </li>
-                            <li>
-                                <a href="https://twitter.com/share?url=http%3A%2F%2Fwww.aranos.cat" class="btn-social btn-outline"><i class="fa fa-fw fa-twitter"></i></a>
-                            </li>
-                            <li>                   
-                                <a href="http://www.linkedin.com/shareArticle?url=http%3A%2F%2Fwww.aranos.cat" class="btn-social btn-outline"><i class="fa fa-fw fa-linkedin"></i></a>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="footer-col col-md-4">
-                        <h3>Sobre el web</h3>
-                        <p>Aquest web ha estat creat per Arnau Güell Soler i Anna Godoy López. RPI: T-0083-2015.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="footer-below">
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-12">
-                        Copyright &copy; www.aranos.cat 2015
-                    </div>
-                </div>
-            </div>
-        </div>
-    </footer>
-    
-    <div class="scroll-top page-scroll visible-xs visble-sm">
-        <a class="btn btn-primary" href="#page-top">
-            <i class="fa fa-chevron-up"></i>
-        </a>
+<body>
+  <a class="salta" href="#contingut">Ves al contingut</a>
+  <header class="cap">
+    <div class="in">
+      <a class="logo" href="index.html">ARANos</a>
+      <nav aria-label="Principal">
+        <a href="index.html#eina">Analitza</a>
+        <a href="funcions.html">Funcions sintàctiques</a>
+        <a href="index.html#tutorial">Tutorial</a>
+        <a href="colaboradors.html">Qui l’utilitza</a>
+        <a href="#contacte">Contacte</a>
+      </nav>
     </div>
-    <div id="aranos-modals">
+  </header>
+  <main id="contingut">
+    <section class="band portada">
+      <div class="in">
+        <div>
+          <h1>Anàlisi sintàctica d’oracions simples</h1>
+          <p class="lead">Respon unes quantes preguntes sobre un sintagma i l’ARANos et diu quina funció fa dins de l’oració.</p>
+          <div class="oracio">
+            <p>Pensa en la teva oració o practica amb aquesta. Tria un sintagma:</p>
+            <div class="frase" id="frase">
+              <button type="button" data-funcio="subjecte" aria-pressed="false"><b>La Marta</b><small><span>?</span></small></button>
+              <span><b>regala</b><small><span>verb</span></small></span>
+              <button type="button" data-funcio="complement-directe" aria-pressed="false"><b>un llibre</b><small><span>?</span></small></button>
+              <button type="button" data-funcio="complement-indirecte" aria-pressed="false"><b>al seu germà</b><small><span>?</span></small></button>
+            </div>
+          </div>
+        </div>
+        <div class="eina" id="eina">
+          <p class="sobre" id="sobre" hidden></p>
+          <div id="pas" aria-live="polite">
+            <h2 tabindex="-1">El sintagma que analitzes comença amb una preposició?</h2>
+            <ul class="opcions">
+              <li><button type="button" data-opcio="0">Sí<small>Comença amb preposició.</small></button></li>
+              <li><button type="button" data-opcio="1">No<small>Comença sense preposició.</small></button></li>
+            </ul>
+          </div>
+          <noscript><p class="avis">Per fer l’anàlisi cal tenir JavaScript activat. També pots consultar la <a href="funcions.html">guia de funcions sintàctiques</a>.</p></noscript>
+          <ol class="cami" id="cami" aria-label="Respostes que has donat" hidden></ol>
+          <div class="accions" id="accions" hidden>
+            <button type="button" id="anterior">Anterior</button>
+            <button type="button" id="inici">Torna a començar</button>
+          </div>
+        </div>
+      </div>
+    </section>
 
+    <section class="band" id="funcions">
+      <div class="in">
+        <h2>Les 12 funcions que pots identificar</h2>
+        <p class="entrada">Cada funció té una fitxa amb la definició, un exemple i la manera de reconèixer-la.</p>
+        <ul class="funcions">
+          <li><a href="funcions.html#subjecte"><b>Subj.</b><strong>Subjecte</strong><span><mark>La Marta</mark> llegeix un llibre.</span></a></li>
+          <li><a href="funcions.html#subjecte-pacient"><b>Subj. pacient</b><strong>Subjecte pacient</strong><span><mark>La carta</mark> va ser escrita per en Pau.</span></a></li>
+          <li><a href="funcions.html#complement-directe"><b>CD</b><strong>Complement directe</strong><span>La Marta compra <mark>un llibre</mark>.</span></a></li>
+          <li><a href="funcions.html#complement-indirecte"><b>CI</b><strong>Complement indirecte</strong><span>La Marta regala un llibre <mark>al seu germà</mark>.</span></a></li>
+          <li><a href="funcions.html#complement-de-regim-verbal"><b>CRV</b><strong>Complement de règim verbal</strong><span>La Júlia es va adonar <mark>de l’error</mark>.</span></a></li>
+          <li><a href="funcions.html#complement-circumstancial"><b>CC</b><strong>Complement circumstancial</strong><span>Dinem a casa <mark>els diumenges</mark>.</span></a></li>
+          <li><a href="funcions.html#atribut"><b>Atr.</b><strong>Atribut</strong><span>La Joana és <mark>metgessa</mark>.</span></a></li>
+          <li><a href="funcions.html#complement-predicatiu"><b>C. pred.</b><strong>Complement predicatiu</strong><span>Els nens arriben <mark>cansats</mark>.</span></a></li>
+          <li><a href="funcions.html#complement-agent"><b>C. agent</b><strong>Complement agent</strong><span>La carta va ser escrita <mark>per en Pau</mark>.</span></a></li>
+          <li><a href="funcions.html#complement-del-nom"><b>CN</b><strong>Complement del nom</strong><span>He llegit el llibre <mark>de la Marta</mark>.</span></a></li>
+          <li><a href="funcions.html#complement-de-l-adjectiu"><b>C. adj.</b><strong>Complement de l’adjectiu</strong><span>Ha entrat un noi ple <mark>d’energia</mark>.</span></a></li>
+          <li><a href="funcions.html#aposicio"><b>Ap.</b><strong>Aposició</strong><span>Barcelona, <mark>capital de Catalunya</mark>, és a la costa.</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band groc" id="que-cal-saber">
+      <div class="in">
+        <h2>Què has de saber abans de començar?</h2>
+        <div class="duos">
+          <p>L’ARANos (aplicació web de referència per a l’anàlisi d’oracions simples) t’ajuda a determinar la funció sintàctica dels elements d’una oració simple. A cada pregunta, tria l’opció que més s’ajusti al sintagma que analitzes. El procés es repeteix fins que arribes a la funció.</p>
+          <p>Cal que sàpigues distingir les categories lèxiques: nom, determinant, adjectiu, pronom, adverbi, verb i conjunció. També has de diferenciar els verbs transitius dels intransitius, amb l’ajuda d’un diccionari si tens dubtes, i saber passar una oració d’activa a passiva.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="tutorial">
+      <div class="in">
+        <h2>Mira com funciona</h2>
+        <div class="videos">
+          <a class="video" href="https://vimeo.com/124859453" data-video="https://player.vimeo.com/video/124859453?autoplay=1">Tutorial de l’ARANos</a>
+          <a class="video" href="https://www.youtube.com/watch?v=G-ZgqBuBvsw" data-video="https://www.youtube-nocookie.com/embed/G-ZgqBuBvsw?autoplay=1">L’ARANos a YouTube</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="preguntes" style="padding-top:0">
+      <div class="in">
+        <h2>Preguntes freqüents</h2>
+        <div class="faq">
+          <div>
+            <h3>L’ARANos analitza l’oració automàticament?</h3>
+            <p>No. Ets tu qui respon les preguntes sobre el sintagma, i l’ARANos et porta fins a la funció. Per això serveix per aprendre a raonar l’anàlisi, i no només per saber-ne el resultat.</p>
+          </div>
+          <div>
+            <h3>Com distingeixo el complement directe de l’indirecte?</h3>
+            <p>Passa l’oració a passiva: el complement directe es converteix en el subjecte i l’indirecte no. També ho pots veure amb els pronoms: en singular, el directe se substitueix per «el» o «la», i l’indirecte per «li».</p>
+          </div>
+          <div>
+            <h3>Quina diferència hi ha entre l’atribut i el complement predicatiu?</h3>
+            <p>El verb. L’atribut va amb un verb copulatiu («ser», «estar», «semblar») i el complement predicatiu, amb qualsevol altre verb. «La Joana està cansada» té un atribut; «La Joana arriba cansada» té un complement predicatiu.</p>
+          </div>
+          <div>
+            <h3>Com sé si és un complement de règim verbal o un circumstancial?</h3>
+            <p>Fixa’t en la preposició. Si el verb demana sempre la mateixa, com «adonar-se de», és un complement de règim verbal. Si la preposició pot canviar segons el que vulguis dir («treballo a casa», «treballo amb l’ordinador»), és un circumstancial.</p>
+          </div>
+          <div>
+            <h3>Serveix per a oracions compostes?</h3>
+            <p>No. L’ARANos està pensat per a oracions simples, és a dir, les que tenen un sol verb principal.</p>
+          </div>
+          <div>
+            <h3>Cal pagar o registrar-se?</h3>
+            <p>No. És gratuït i funciona directament al navegador, també des del mòbil.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="band peu" id="contacte">
+    <div class="in">
+      <div>
+        <h2>Contacte</h2>
+        <p>Tens algun dubte o suggeriment? Escriu-nos a <a href="mailto:info@ccdeltae.cat">info@ccdeltae.cat</a>.</p>
+      </div>
+      <div>
+        <h2>Difon el coneixement</h2>
+        <ul>
+          <li><a href="https://wa.me/?text=https%3A%2F%2Faranos.cat%2F" rel="noopener">WhatsApp</a></li>
+          <li><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Faranos.cat%2F" rel="noopener">Facebook</a></li>
+          <li><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Faranos.cat%2F" rel="noopener">X</a></li>
+          <li><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Faranos.cat%2F" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+      <p class="legal">Web creat per Arnau Güell Soler i Anna Godoy López. RPI: T-0083-2015. © aranos.cat 2015</p>
     </div>
-    <script src="js/jquery.js"></script>
-    <script src="js/bootstrap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.3/jquery.easing.min.js"></script>
-    <script src="js/aranos.js"></script>
-    <script src="js/index.js"></script>
+  </footer>
+  <script src="js/aranos.js"></script>
+  <script src="js/index.js"></script>
 </body>
 </html>

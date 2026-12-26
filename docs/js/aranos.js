@@ -1,65 +1,413 @@
-var ARANOS = (function () {
-    var steps = [{ "Origin": "0", "Id": "02", "Information": "S\u0026#237;", "HelpInformation": "Comen\u0026#231;a\u0026nbsp;amb\u0026nbsp;preposici\u0026#243;." }, { "Origin": "0", "Id": "01", "Information": "No", "HelpInformation": "Comen\u0026#231;a\u0026nbsp;sense\u0026nbsp;preposici\u0026#243;." }, { "Origin": "01", "Id": "011", "Information": "Nom/pronom", "HelpInformation": "O\u0026nbsp;altres\u0026nbsp;categories\u0026nbsp;substantivades,\u0026nbsp;per\u0026nbsp;exemple,\u0026nbsp;amb\u0026nbsp;un\u0026nbsp;article\u0026nbsp;al\u0026nbsp;davant." }, { "Origin": "01", "Id": "012", "Information": "Adjectiu", "HelpInformation": "" }, { "Origin": "01", "Id": "013", "Information": "Adverbi / locuci\u0026#243; adverbial", "HelpInformation": "" }, { "Origin": "011", "Id": "0111", "Information": "S\u0026#237;", "HelpInformation": "" }, { "Origin": "0111", "Id": "012", "Information": "S\u0026#237;", "HelpInformation": "Per\u0026nbsp;tant,\u0026nbsp;fa\u0026nbsp;funci\u0026#243;\u0026nbsp;d\u0026#39;adjectiu." }, { "Origin": "0111", "Id": "01112", "Information": "No", "HelpInformation": "" }, { "Origin": "01112", "Id": "011123", "Information": "APOSICI\u0026#211;", "HelpInformation": "Ap." }, { "Origin": "011", "Id": "0112", "Information": "No", "HelpInformation": "" }, { "Origin": "0112", "Id": "01121", "Information": "S\u0026#237;", "HelpInformation": "" }, { "Origin": "0112", "Id": "01122", "Information": "No", "HelpInformation": "" }, { "Origin": "01121", "Id": "011121", "Information": "S\u0026#237; que canvia", "HelpInformation": "Perqu\u0026#232;\u0026nbsp;l\u0026#39;oraci\u0026#243;\u0026nbsp;tingui\u0026nbsp;sentit,\u0026nbsp;tamb\u0026#233;\u0026nbsp;hem\u0026nbsp;de\u0026nbsp;passar\u0026nbsp;el\u0026nbsp;complement\u0026nbsp;de\u0026nbsp;singular\u0026nbsp;a\u0026nbsp;plural\u0026nbsp;o\u0026nbsp;de\u0026nbsp;plural\u0026nbsp;a\u0026nbsp;singular." }, { "Origin": "01121", "Id": "011122", "Information": "No canvia", "HelpInformation": "Perqu\u0026#232;\u0026nbsp;l\u0026#39;oraci\u0026#243;\u0026nbsp;tingui\u0026nbsp;sentit,\u0026nbsp;NO\u0026nbsp;cal\u0026nbsp;passar\u0026nbsp;el\u0026nbsp;complement\u0026nbsp;de\u0026nbsp;singular\u0026nbsp;a\u0026nbsp;plural\u0026nbsp;o\u0026nbsp;de\u0026nbsp;plural\u0026nbsp;a\u0026nbsp;singular." }, { "Origin": "011121", "Id": "0111211", "Information": "Si ja tenies localitzat el subjecte, la funci\u0026#243; del sintagma que analitzes \u0026#233;s...", "HelpInformation": "" }, { "Origin": "011121", "Id": "0111212", "Information": "Si no tenies localitzat el subjecte, busca\u0026#39;l. Si no el trobes, la funci\u0026#243; del sintagma que analitzes \u0026#233;s...", "HelpInformation": "" }, { "Origin": "0111211", "Id": "01112111", "Information": "ATRIBUT", "HelpInformation": "Atr." }, { "Origin": "0111212", "Id": "01112121", "Information": "SUBJECTE", "HelpInformation": "Subj." }, { "Origin": "011122", "Id": "0111221", "Information": "COMPLEMENT CIRCUMSTANCIAL", "HelpInformation": "CC" }, { "Origin": "01122", "Id": "011221", "Information": "S\u0026#237; que canvia", "HelpInformation": "Perqu\u0026#232;\u0026nbsp;l\u0026#39;oraci\u0026#243;\u0026nbsp;tingui\u0026nbsp;sentit,\u0026nbsp;tamb\u0026#233;\u0026nbsp;hem\u0026nbsp;de\u0026nbsp;passar\u0026nbsp;el\u0026nbsp;complement\u0026nbsp;de\u0026nbsp;singular\u0026nbsp;a\u0026nbsp;plural\u0026nbsp;o\u0026nbsp;de\u0026nbsp;plural\u0026nbsp;a\u0026nbsp;singular." }, { "Origin": "01122", "Id": "011222", "Information": "No canvia", "HelpInformation": "Perqu\u0026#232;\u0026nbsp;l\u0026#39;oraci\u0026#243;\u0026nbsp;tingui\u0026nbsp;sentit,\u0026nbsp;NO\u0026nbsp;cal\u0026nbsp;passar\u0026nbsp;el\u0026nbsp;complement\u0026nbsp;de\u0026nbsp;singular\u0026nbsp;a\u0026nbsp;plural\u0026nbsp;o\u0026nbsp;de\u0026nbsp;plural\u0026nbsp;a\u0026nbsp;singular." }, { "Origin": "011221", "Id": "0112211", "Information": "L\u0026#39;oraci\u0026#243; \u0026#233;s activa", "HelpInformation": "" }, { "Origin": "011221", "Id": "0112212", "Information": "L\u0026#39;oraci\u0026#243; \u0026#233;s passiva", "HelpInformation": "" }, { "Origin": "0112211", "Id": "01122111", "Information": "SUBJECTE", "HelpInformation": "Subj." }, { "Origin": "0112212", "Id": "01122121", "Information": "SUBJECTE PACIENT", "HelpInformation": "Subj.\u0026nbsp;pacient" }, { "Origin": "011222", "Id": "0112221", "Information": "S\u0026#205; ens diu QUAN", "HelpInformation": "" }, { "Origin": "011222", "Id": "0112222", "Information": "NO ens diu QUAN", "HelpInformation": "" }, { "Origin": "0112221", "Id": "01122211", "Information": "COMPLEMENT CIRCUMSTANCIAL", "HelpInformation": "CC" }, { "Origin": "0112222", "Id": "01122221", "Information": "COMPLEMENT DIRECTE", "HelpInformation": "CD" }, { "Origin": "012", "Id": "0121", "Information": "Darrere o davant de nom", "HelpInformation": "" }, { "Origin": "0121", "Id": "01211", "Information": "S\u0026#237;", "HelpInformation": "Exemple:\u0026nbsp;\u0026quot;trobo\u0026nbsp;l\u0026#39;Anna\u0026nbsp;estranya\u0026quot;\u0026nbsp;(em\u0026nbsp;fa\u0026nbsp;la\u0026nbsp;impressi\u0026#243;\u0026nbsp;que\u0026nbsp;no\u0026nbsp;es\u0026nbsp;comporta\u0026nbsp;com\u0026nbsp;sempre)\u0026nbsp;no\u0026nbsp;vol\u0026nbsp;dir\u0026nbsp;el\u0026nbsp;mateix\u0026nbsp;que\u0026nbsp;\u0026quot;trobo\u0026nbsp;l\u0026#39;Anna\u0026quot;\u0026nbsp;(abans\u0026nbsp;no\u0026nbsp;sabia\u0026nbsp;on\u0026nbsp;era\u0026nbsp;i\u0026nbsp;ara\u0026nbsp;l\u0026#39;he\u0026nbsp;trobada).\u0026nbsp;\n\u0026nbsp;Exemple:\u0026nbsp;el\u0026nbsp;verb\u0026nbsp;\u0026quot;considerar\u0026quot;\u0026nbsp;no\u0026nbsp;expressa\u0026nbsp;el\u0026nbsp;mateix\u0026nbsp;si\u0026nbsp;dic\u0026nbsp;\u0026quot;el\u0026nbsp;professor\u0026nbsp;considera\u0026nbsp;el\u0026nbsp;treball\u0026nbsp;bon\u0026#237;ssim\u0026quot;\u0026nbsp;(pensa\u0026nbsp;que\u0026nbsp;est\u0026#224;\u0026nbsp;molt\u0026nbsp;ben\u0026nbsp;fet)\u0026nbsp;o\u0026nbsp;si\u0026nbsp;dic\u0026nbsp;\u0026quot;el\u0026nbsp;professor\u0026nbsp;considera\u0026nbsp;el\u0026nbsp;treball\u0026quot;\u0026nbsp;(el\u0026nbsp;t\u0026#233;\u0026nbsp;en\u0026nbsp;compte,\u0026nbsp;se\u0026#39;l\u0026nbsp;mira)." }, { "Origin": "01211", "Id": "012111", "Information": "COMPLEMENT PREDICATIU", "HelpInformation": "C.pred." }, { "Origin": "0121", "Id": "01212", "Information": "No", "HelpInformation": "Exemple:\u0026nbsp;el\u0026nbsp;significat\u0026nbsp;del\u0026nbsp;verb\u0026nbsp;\u0026quot;comprar\u0026quot;\u0026nbsp;no\u0026nbsp;canvia\u0026nbsp;si\u0026nbsp;dic\u0026nbsp;\u0026quot;he\u0026nbsp;comprat\u0026nbsp;un\u0026nbsp;cotxe\u0026nbsp;verd\u0026quot;\u0026nbsp;o\u0026nbsp;si\u0026nbsp;dic\u0026nbsp;\u0026quot;he\u0026nbsp;comprat\u0026nbsp;un\u0026nbsp;cotxe\u0026quot;.\u0026nbsp;\n\u0026nbsp;Exemple:\u0026nbsp;el\u0026nbsp;significat\u0026nbsp;del\u0026nbsp;verb\u0026nbsp;\u0026quot;menjar\u0026quot;\u0026nbsp;\u0026#233;s\u0026nbsp;el\u0026nbsp;mateix\u0026nbsp;si\u0026nbsp;dic\u0026nbsp;\u0026quot;menjo\u0026nbsp;magdalenes\u0026nbsp;bones\u0026quot;\u0026nbsp;o\u0026nbsp;\u0026quot;menjo\u0026nbsp;magdalenes\u0026quot;." }, { "Origin": "01212", "Id": "012121", "Information": "COMPLEMENT DEL NOM", "HelpInformation": "CN" }, { "Origin": "012", "Id": "0122", "Information": "Darrere de verb", "HelpInformation": "" }, { "Origin": "0122", "Id": "01221", "Information": "S\u0026#237;", "HelpInformation": "" }, { "Origin": "0122", "Id": "01222", "Information": "No", "HelpInformation": "" }, { "Origin": "01221", "Id": "012211", "Information": "S\u0026#237; que canvia", "HelpInformation": "Perqu\u0026#232;\u0026nbsp;l\u0026#39;oraci\u0026#243;\u0026nbsp;tingui\u0026nbsp;sentit,\u0026nbsp;tamb\u0026#233;\u0026nbsp;hem\u0026nbsp;de\u0026nbsp;passar\u0026nbsp;el\u0026nbsp;complement\u0026nbsp;de\u0026nbsp;singular\u0026nbsp;a\u0026nbsp;plural\u0026nbsp;o\u0026nbsp;de\u0026nbsp;plural\u0026nbsp;a\u0026nbsp;singular" }, { "Origin": "01221", "Id": "012212", "Information": "No canvia", "HelpInformation": "Perqu\u0026#232;\u0026nbsp;l\u0026#39;oraci\u0026#243;\u0026nbsp;tingui\u0026nbsp;sentit,\u0026nbsp;NO\u0026nbsp;cal\u0026nbsp;passar\u0026nbsp;el\u0026nbsp;complement\u0026nbsp;de\u0026nbsp;singular\u0026nbsp;a\u0026nbsp;plural\u0026nbsp;o\u0026nbsp;de\u0026nbsp;plural\u0026nbsp;a\u0026nbsp;singular\u0026nbsp;" }, { "Origin": "012211", "Id": "0122111", "Information": "Si ja tenies localitzat el subjecte, la funci\u0026#243; del sintagma que analitzes \u0026#233;s...", "HelpInformation": "" }, { "Origin": "012211", "Id": "0122112", "Information": "Si no tenies localitzat el subjecte, busca\u0026#39;l. Si no el trobes, la funci\u0026#243; del sintagma que analitzes \u0026#233;s...", "HelpInformation": "" }, { "Origin": "0122111", "Id": "01221111", "Information": "ATRIBUT", "HelpInformation": "Atr." }, { "Origin": "0122112", "Id": "01221121", "Information": "SUBJECTE", "HelpInformation": "Subj." }, { "Origin": "012212", "Id": "0122121", "Information": "COMPLEMENT CIRCUMSTANCIAL", "HelpInformation": "CC" }, { "Origin": "01222", "Id": "012221", "Information": "COMPLEMENT PREDICATIU", "HelpInformation": "C.\u0026nbsp;pred." }, { "Origin": "013", "Id": "0131", "Information": "S\u0026#237;", "HelpInformation": "" }, { "Origin": "013", "Id": "0132", "Information": "No", "HelpInformation": "" }, { "Origin": "0131", "Id": "01311", "Information": "ATRIBUT", "HelpInformation": "Atr." }, { "Origin": "0132", "Id": "01321", "Information": "COMPLEMENT CIRCUMSTANCIAL", "HelpInformation": "CC" }, { "Origin": "02", "Id": "021", "Information": "Preposici\u0026#243; PR\u0026#210;PIA del verb", "HelpInformation": "Si\u0026nbsp;pensem\u0026nbsp;en\u0026nbsp;altres\u0026nbsp;oracions\u0026nbsp;amb\u0026nbsp;aquest\u0026nbsp;verb,\u0026nbsp;acostuma\u0026nbsp;a\u0026nbsp;apar\u0026#232;ixer\u0026nbsp;la\u0026nbsp;mateixa\u0026nbsp;preposici\u0026#243;:\u0026nbsp;acostumar-se\u0026nbsp;A,\u0026nbsp;adonar-se\u0026nbsp;DE." }, { "Origin": "02", "Id": "022", "Information": "Preposici\u0026#243; CANVIANT", "HelpInformation": "No\u0026nbsp;hi\u0026nbsp;ha\u0026nbsp;una\u0026nbsp;preposici\u0026#243;\u0026nbsp;que\u0026nbsp;sembli\u0026nbsp;que\u0026nbsp;sempre\u0026nbsp;va\u0026nbsp;amb\u0026nbsp;aquest\u0026nbsp;verb." }, { "Origin": "021", "Id": "0211", "Information": "COMPLEMENT DE R\u0026#200;GIM VERBAL", "HelpInformation": "CRV" }, { "Origin": "022", "Id": "0221", "Information": "Preposici\u0026#243; PER", "HelpInformation": "" }, { "Origin": "022", "Id": "0222", "Information": "Preposici\u0026#243; A", "HelpInformation": "" }, { "Origin": "022", "Id": "0223", "Information": "Preposici\u0026#243; DE", "HelpInformation": "" }, { "Origin": "022", "Id": "0224", "Information": "Altres preposicions", "HelpInformation": "" }, { "Origin": "0221", "Id": "02211", "Information": "L\u0026#39;oraci\u0026#243; \u0026#233;s activa", "HelpInformation": "" }, { "Origin": "0221", "Id": "02212", "Information": "L\u0026#39;oraci\u0026#243; es passiva", "HelpInformation": "" }, { "Origin": "02211", "Id": "022111", "Information": "COMPLEMENT CIRCUMSTANCIAL", "HelpInformation": "CC" }, { "Origin": "02212", "Id": "022121", "Information": "El sintagma que analitzes et diu COM", "HelpInformation": "" }, { "Origin": "02212", "Id": "022122", "Information": "El sintagma que analitzes et diu QUI", "HelpInformation": "" }, { "Origin": "022121", "Id": "0221211", "Information": "COMPLEMENT CIRCUMSTANCIAL", "HelpInformation": "CC" }, { "Origin": "022122", "Id": "0221221", "Information": "COMPLEMENT AGENT", "HelpInformation": "C.\u0026nbsp;agent" }, { "Origin": "0222", "Id": "02221", "Information": "El sintagma que analitzes et diu COM/QUAN/ON", "HelpInformation": "" }, { "Origin": "0222", "Id": "02222", "Information": "El sintagma que analitzes et diu QUI", "HelpInformation": "" }, { "Origin": "02221", "Id": "022211", "Information": "COMPLEMENT CIRCUMSTANCIAL", "HelpInformation": "CC" }, { "Origin": "02222", "Id": "022221", "Information": "S\u0026#237;", "HelpInformation": "Per\u0026nbsp;tant,\u0026nbsp;el\u0026nbsp;verb\u0026nbsp;de\u0026nbsp;l\u0026#39;oraci\u0026#243;\u0026nbsp;\u0026#233;s\u0026nbsp;transitiu." }, { "Origin": "02222", "Id": "022222", "Information": "No", "HelpInformation": "Per\u0026nbsp;tant,\u0026nbsp;el\u0026nbsp;verb\u0026nbsp;de\u0026nbsp;l\u0026#39;oraci\u0026#243;\u0026nbsp;\u0026#233;s\u0026nbsp;intransitiu." }, { "Origin": "022221", "Id": "0222211", "Information": "COMPLEMENT DIRECTE", "HelpInformation": "CD" }, { "Origin": "022222", "Id": "0222221", "Information": "COMPLEMENT INDIRECTE", "HelpInformation": "CI" }, { "Origin": "0223", "Id": "02231", "Information": "S\u0026#237;", "HelpInformation": "" }, { "Origin": "02231", "Id": "022311", "Information": "ATRIBUT", "HelpInformation": "Atr." }, { "Origin": "0223", "Id": "02232", "Information": "No", "HelpInformation": "" }, { "Origin": "02232", "Id": "022321", "Information": "Darrere o davant de NOM", "HelpInformation": "" }, { "Origin": "022321", "Id": "0223211", "Information": "COMPLEMENT DEL NOM", "HelpInformation": "CN" }, { "Origin": "02232", "Id": "022322", "Information": "Darrere d\u0026#39;ADJECTIU", "HelpInformation": "" }, { "Origin": "022322", "Id": "0223221", "Information": "COMPLEMENT DE L\u0026#39;ADJECTIU", "HelpInformation": "C.\u0026nbsp;adj." }, { "Origin": "02232", "Id": "022323", "Information": "Darrere de VERB", "HelpInformation": "" }, { "Origin": "022323", "Id": "0223231", "Information": "COMPLEMENT CIRCUMSTANCIAL", "HelpInformation": "CC" }, { "Origin": "0224", "Id": "02241", "Information": "COMPLEMENT CIRCUMSTANCIAL", "HelpInformation": "CC" }];
-    var questions = [{ "Id": "0", "Text": "El sintagma que analitzes comen\u0026#231;a amb una preposici\u0026#243;?" }, { "Id": "01", "Text": "Quin \u0026#233;s el nucli del sintagma que analitzes?" }, { "Id": "011", "Text": "Aquest nom va darrere d\u0026#39;un altre nom?" }, { "Id": "0111", "Text": "Si el nom al qual acompanya canvia de g\u0026#232;nere i/o de nombre, tamb\u0026#233; canvia la paraula que analitzes?" }, { "Id": "0112", "Text": "El verb principal de l\u0026#39;oraci\u0026#243; \u0026#233;s SER/ESTAR/SEMBLAR/RESULTAR?" }, { "Id": "01121", "Text": "Si passes el verb de singular a plural o de plural a singular, el complement que analitzes..." }, { "Id": "01122", "Text": "Si passes el verb de singular a plural o de plural a singular, el complement que analitzes..." }, { "Id": "0112221", "Text": "El sintagma que analitzes ens diu..." }, { "Id": "012", "Text": "Aquesta paraula va..." }, { "Id": "0121", "Text": "Si eliminem aquest adjectiu, el significat del verb principal de l\u0026#39;oraci\u0026#243; canvia radicalment?" }, { "Id": "0122", "Text": "El verb principal de l\u0026#39;oraci\u0026#243; \u0026#233;s SER/ESTAR/SEMBLAR/RESULTAR?" }, { "Id": "01221", "Text": "Si passes el verb de singular a plural o de plural a singular, el complement que analitzes..." }, { "Id": "013", "Text": "El verb principal de l\u0026#39;oraci\u0026#243; \u0026#233;s SER/ESTAR/SEMBLAR/RESULTAR?" }, { "Id": "02222", "Text": "Si passes l\u0026#39;oraci\u0026#243; a passiva, el sintagma que analitzes es convertiria en el subjecte?" }, { "Id": "0223", "Text": "El verb principal de l\u0026#39;oraci\u0026#243; \u0026#233;s SER/ESTAR/SEMBLAR/RESULTAR?" }, { "Id": "02232", "Text": "El sintagma que analitzes \u0026#233;s..." }];
-    var currentSteps = [];
-    var ORIGIN = "0";
-    var currentNodeId;
-
-    var addToCurrentSteps = function (step, originId) {
-
-        if (step.Origin == originId) {
-            currentSteps.push(step);
+// Arbre de preguntes de l'ARANos.
+// Cada node té una pregunta i unes opcions. Una opció porta a un altre node ("ves")
+// o a una funció sintàctica ("resultat"). L'anàlisi comença al node "0".
+var ARANOS = {
+  arbre: {
+    "0": {
+      "pregunta": "El sintagma que analitzes comença amb una preposició?",
+      "opcions": [
+        {
+          "text": "Sí",
+          "ajuda": "Comença amb preposició.",
+          "ves": "02"
+        },
+        {
+          "text": "No",
+          "ajuda": "Comença sense preposició.",
+          "ves": "01"
         }
-    };
-
-    return {
-        GetStepsFromOrigin: function (originId) {
-            currentNodeId = originId;
-            currentSteps = [];
-
-            steps.map(function (x) {
-                addToCurrentSteps(x, currentNodeId);
-            });
-
-            return currentSteps;
+      ]
+    },
+    "01": {
+      "pregunta": "Quin és el nucli del sintagma que analitzes?",
+      "opcions": [
+        {
+          "text": "Nom/pronom",
+          "ajuda": "O altres categories substantivades, per exemple, amb un article al davant.",
+          "ves": "011"
         },
-
-        GetStep: function (stepId) {
-
-            for (i = 0; i < steps.length; i++) {
-                step = steps[i];
-                if (step.Id == stepId) {
-                    return step;
-                }
-            }
-            return {};
+        {
+          "text": "Adjectiu",
+          "ves": "012"
         },
-
-        GetParentSteps: function (){
-            var step = this.GetStep(currentNodeId);
-            return this.GetStepsFromOrigin(step.Origin);
-        },
-
-        GetNumberOfChilds: function (parentId) {
-            var childs = [];
-            for (i = 0; i < steps.length; i++) {
-                step = steps[i];
-                if (step.Origin == parentId) {
-                    childs.push(step);
-                }
-            }
-            return childs.length;
-        },
-
-        GetQuestion: function (stepId) {
-            for (i = 0; i < questions.length; i++) {
-                question = questions[i];
-                if (question.Id == stepId) {
-                    return question;
-                }
-            }
-            return {};
+        {
+          "text": "Adverbi / locució adverbial",
+          "ves": "013"
         }
+      ]
+    },
+    "011": {
+      "pregunta": "Aquest nom va darrere d’un altre nom?",
+      "opcions": [
+        {
+          "text": "Sí",
+          "ves": "0111"
+        },
+        {
+          "text": "No",
+          "ves": "0112"
+        }
+      ]
+    },
+    "0111": {
+      "pregunta": "Si el nom al qual acompanya canvia de gènere i/o de nombre, també canvia la paraula que analitzes?",
+      "opcions": [
+        {
+          "text": "Sí",
+          "ajuda": "Per tant, fa funció d’adjectiu.",
+          "ves": "012"
+        },
+        {
+          "text": "No",
+          "resultat": "aposicio"
+        }
+      ]
+    },
+    "0112": {
+      "pregunta": "El verb principal de l’oració és SER/ESTAR/SEMBLAR/RESULTAR?",
+      "opcions": [
+        {
+          "text": "Sí",
+          "ves": "01121"
+        },
+        {
+          "text": "No",
+          "ves": "01122"
+        }
+      ]
+    },
+    "01121": {
+      "pregunta": "Si passes el verb de singular a plural o de plural a singular, el complement que analitzes...",
+      "opcions": [
+        {
+          "text": "Sí que canvia",
+          "ajuda": "Perquè l’oració tingui sentit, també hem de passar el complement de singular a plural o de plural a singular.",
+          "ves": "011121"
+        },
+        {
+          "text": "No canvia",
+          "ajuda": "Perquè l’oració tingui sentit, NO cal passar el complement de singular a plural o de plural a singular.",
+          "resultat": "complement-circumstancial"
+        }
+      ]
+    },
+    "011121": {
+      "pregunta": "Ja tenies localitzat el subjecte?",
+      "opcions": [
+        {
+          "text": "Si ja tenies localitzat el subjecte, la funció del sintagma que analitzes és...",
+          "resultat": "atribut"
+        },
+        {
+          "text": "Si no tenies localitzat el subjecte, busca’l. Si no el trobes, la funció del sintagma que analitzes és...",
+          "resultat": "subjecte"
+        }
+      ]
+    },
+    "01122": {
+      "pregunta": "Si passes el verb de singular a plural o de plural a singular, el complement que analitzes...",
+      "opcions": [
+        {
+          "text": "Sí que canvia",
+          "ajuda": "Perquè l’oració tingui sentit, també hem de passar el complement de singular a plural o de plural a singular.",
+          "ves": "011221"
+        },
+        {
+          "text": "No canvia",
+          "ajuda": "Perquè l’oració tingui sentit, NO cal passar el complement de singular a plural o de plural a singular.",
+          "ves": "011222"
+        }
+      ]
+    },
+    "011221": {
+      "pregunta": "L’oració és activa o passiva?",
+      "opcions": [
+        {
+          "text": "L’oració és activa",
+          "resultat": "subjecte"
+        },
+        {
+          "text": "L’oració és passiva",
+          "resultat": "subjecte-pacient"
+        }
+      ]
+    },
+    "011222": {
+      "pregunta": "El sintagma que analitzes ens diu QUAN passa l’acció?",
+      "opcions": [
+        {
+          "text": "SÍ ens diu QUAN",
+          "resultat": "complement-circumstancial"
+        },
+        {
+          "text": "NO ens diu QUAN",
+          "resultat": "complement-directe"
+        }
+      ]
+    },
+    "012": {
+      "pregunta": "Aquesta paraula va...",
+      "opcions": [
+        {
+          "text": "Darrere o davant de nom",
+          "ves": "0121"
+        },
+        {
+          "text": "Darrere de verb",
+          "ves": "0122"
+        }
+      ]
+    },
+    "0121": {
+      "pregunta": "Si eliminem aquest adjectiu, el significat del verb principal de l’oració canvia radicalment?",
+      "opcions": [
+        {
+          "text": "Sí",
+          "ajuda": "Exemple: \"trobo l’Anna estranya\" (em fa la impressió que no es comporta com sempre) no vol dir el mateix que \"trobo l’Anna\" (abans no sabia on era i ara l’he trobada).\nExemple: el verb \"considerar\" no expressa el mateix si dic \"el professor considera el treball boníssim\" (pensa que està molt ben fet) o si dic \"el professor considera el treball\" (el té en compte, se’l mira).",
+          "resultat": "complement-predicatiu"
+        },
+        {
+          "text": "No",
+          "ajuda": "Exemple: el significat del verb \"comprar\" no canvia si dic \"he comprat un cotxe verd\" o si dic \"he comprat un cotxe\".\nExemple: el significat del verb \"menjar\" és el mateix si dic \"menjo magdalenes bones\" o \"menjo magdalenes\".",
+          "resultat": "complement-del-nom"
+        }
+      ]
+    },
+    "0122": {
+      "pregunta": "El verb principal de l’oració és SER/ESTAR/SEMBLAR/RESULTAR?",
+      "opcions": [
+        {
+          "text": "Sí",
+          "ves": "01221"
+        },
+        {
+          "text": "No",
+          "resultat": "complement-predicatiu"
+        }
+      ]
+    },
+    "01221": {
+      "pregunta": "Si passes el verb de singular a plural o de plural a singular, el complement que analitzes...",
+      "opcions": [
+        {
+          "text": "Sí que canvia",
+          "ajuda": "Perquè l’oració tingui sentit, també hem de passar el complement de singular a plural o de plural a singular",
+          "ves": "012211"
+        },
+        {
+          "text": "No canvia",
+          "ajuda": "Perquè l’oració tingui sentit, NO cal passar el complement de singular a plural o de plural a singular",
+          "resultat": "complement-circumstancial"
+        }
+      ]
+    },
+    "012211": {
+      "pregunta": "Ja tenies localitzat el subjecte?",
+      "opcions": [
+        {
+          "text": "Si ja tenies localitzat el subjecte, la funció del sintagma que analitzes és...",
+          "resultat": "atribut"
+        },
+        {
+          "text": "Si no tenies localitzat el subjecte, busca’l. Si no el trobes, la funció del sintagma que analitzes és...",
+          "resultat": "subjecte"
+        }
+      ]
+    },
+    "013": {
+      "pregunta": "El verb principal de l’oració és SER/ESTAR/SEMBLAR/RESULTAR?",
+      "opcions": [
+        {
+          "text": "Sí",
+          "resultat": "atribut"
+        },
+        {
+          "text": "No",
+          "resultat": "complement-circumstancial"
+        }
+      ]
+    },
+    "02": {
+      "pregunta": "Quina mena de preposició és?",
+      "opcions": [
+        {
+          "text": "Preposició PRÒPIA del verb",
+          "ajuda": "Si pensem en altres oracions amb aquest verb, acostuma a aparèixer la mateixa preposició: acostumar-se A, adonar-se DE.",
+          "resultat": "complement-de-regim-verbal"
+        },
+        {
+          "text": "Preposició CANVIANT",
+          "ajuda": "No hi ha una preposició que sembli que sempre va amb aquest verb.",
+          "ves": "022"
+        }
+      ]
+    },
+    "022": {
+      "pregunta": "Quina preposició és?",
+      "opcions": [
+        {
+          "text": "Preposició PER",
+          "ves": "0221"
+        },
+        {
+          "text": "Preposició A",
+          "ves": "0222"
+        },
+        {
+          "text": "Preposició DE",
+          "ves": "0223"
+        },
+        {
+          "text": "Altres preposicions",
+          "resultat": "complement-circumstancial"
+        }
+      ]
+    },
+    "0221": {
+      "pregunta": "L’oració és activa o passiva?",
+      "opcions": [
+        {
+          "text": "L’oració és activa",
+          "resultat": "complement-circumstancial"
+        },
+        {
+          "text": "L’oració és passiva",
+          "ves": "02212"
+        }
+      ]
+    },
+    "02212": {
+      "pregunta": "Què et diu el sintagma que analitzes?",
+      "opcions": [
+        {
+          "text": "El sintagma que analitzes et diu COM",
+          "resultat": "complement-circumstancial"
+        },
+        {
+          "text": "El sintagma que analitzes et diu QUI",
+          "resultat": "complement-agent"
+        }
+      ]
+    },
+    "0222": {
+      "pregunta": "Què et diu el sintagma que analitzes?",
+      "opcions": [
+        {
+          "text": "El sintagma que analitzes et diu COM/QUAN/ON",
+          "resultat": "complement-circumstancial"
+        },
+        {
+          "text": "El sintagma que analitzes et diu QUI",
+          "ves": "02222"
+        }
+      ]
+    },
+    "02222": {
+      "pregunta": "Si passes l’oració a passiva, el sintagma que analitzes es convertiria en el subjecte?",
+      "opcions": [
+        {
+          "text": "Sí",
+          "ajuda": "Per tant, el verb de l’oració és transitiu.",
+          "resultat": "complement-directe"
+        },
+        {
+          "text": "No",
+          "ajuda": "Per tant, el verb de l’oració és intransitiu.",
+          "resultat": "complement-indirecte"
+        }
+      ]
+    },
+    "0223": {
+      "pregunta": "El verb principal de l’oració és SER/ESTAR/SEMBLAR/RESULTAR?",
+      "opcions": [
+        {
+          "text": "Sí",
+          "resultat": "atribut"
+        },
+        {
+          "text": "No",
+          "ves": "02232"
+        }
+      ]
+    },
+    "02232": {
+      "pregunta": "El sintagma que analitzes és...",
+      "opcions": [
+        {
+          "text": "Darrere o davant de NOM",
+          "resultat": "complement-del-nom"
+        },
+        {
+          "text": "Darrere d’ADJECTIU",
+          "resultat": "complement-de-l-adjectiu"
+        },
+        {
+          "text": "Darrere de VERB",
+          "resultat": "complement-circumstancial"
+        }
+      ]
     }
-})();
-
+  },
+  funcions: {
+    "subjecte": {
+      "nom": "Subjecte",
+      "abreviatura": "Subj.",
+      "definicio": "El subjecte és el sintagma que concorda amb el verb en persona i nombre. En una oració activa sol ser qui fa l’acció."
+    },
+    "subjecte-pacient": {
+      "nom": "Subjecte pacient",
+      "abreviatura": "Subj. pacient",
+      "definicio": "El subjecte pacient és el subjecte d’una oració passiva. Concorda amb el verb, però no fa l’acció: la rep."
+    },
+    "complement-directe": {
+      "nom": "Complement directe",
+      "abreviatura": "CD",
+      "definicio": "El complement directe completa el significat d’un verb transitiu. Normalment no porta preposició, però en alguns casos va introduït per «a», com davant dels pronoms personals forts («m’ha vist a mi»)."
+    },
+    "complement-indirecte": {
+      "nom": "Complement indirecte",
+      "abreviatura": "CI",
+      "definicio": "El complement indirecte indica el destinatari de l’acció. Va introduït per la preposició «a»."
+    },
+    "complement-de-regim-verbal": {
+      "nom": "Complement de règim verbal",
+      "abreviatura": "CRV",
+      "definicio": "El complement de règim verbal va introduït per una preposició que el verb exigeix, com «adonar-se de», «acostumar-se a» o «pensar en»."
+    },
+    "complement-circumstancial": {
+      "nom": "Complement circumstancial",
+      "abreviatura": "CC",
+      "definicio": "El complement circumstancial expressa una circumstància de l’acció: quan, on, com, amb què, per què... Pot ser un adverbi, un sintagma nominal o un sintagma amb preposició."
+    },
+    "atribut": {
+      "nom": "Atribut",
+      "abreviatura": "Atr.",
+      "definicio": "L’atribut diu com és o què és el subjecte a través d’un verb copulatiu: «ser», «estar» o «semblar». L’ARANos també hi inclou «resultar»."
+    },
+    "complement-predicatiu": {
+      "nom": "Complement predicatiu",
+      "abreviatura": "C. pred.",
+      "definicio": "El complement predicatiu diu com és o com està el subjecte o el complement directe, però amb un verb que no és copulatiu."
+    },
+    "complement-agent": {
+      "nom": "Complement agent",
+      "abreviatura": "C. agent",
+      "definicio": "El complement agent indica qui fa l’acció en una oració passiva. Va introduït per la preposició «per»."
+    },
+    "complement-del-nom": {
+      "nom": "Complement del nom",
+      "abreviatura": "CN",
+      "definicio": "El complement del nom acompanya un nom i en concreta el significat. Pot ser un adjectiu («un cotxe verd») o un sintagma amb preposició."
+    },
+    "complement-de-l-adjectiu": {
+      "nom": "Complement de l’adjectiu",
+      "abreviatura": "C. adj.",
+      "definicio": "El complement de l’adjectiu completa el significat d’un adjectiu. Va introduït per una preposició."
+    },
+    "aposicio": {
+      "nom": "Aposició",
+      "abreviatura": "Ap.",
+      "definicio": "L’aposició és un nom o un sintagma nominal que acompanya un altre nom sense cap preposició i l’explica o l’especifica."
+    }
+  }
+};
