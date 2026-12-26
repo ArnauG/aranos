@@ -142,7 +142,8 @@ button{font:inherit;color:inherit;cursor:pointer}
   .videos,.centres{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(min-width:820px){
-  .funcions,.duos,.faq,.peu .in{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .funcions,.duos,.faq{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .peu .in{grid-template-columns:repeat(3,minmax(0,1fr))}
   .fitxa{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
   .legal{grid-column:1/-1}
 }

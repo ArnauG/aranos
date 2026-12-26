@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Anàlisi sintàctica d’oracions simples en català | ARANos</title>
-  <meta name="description" content="Respon unes preguntes sobre un sintagma i descobreix quina funció sintàctica fa: subjecte, CD, CI, CC, CRV, atribut i més. Eina gratuïta en català.">
+  <title>Anàlisi sintàctica d'oracions simples - Identifica els complements de les oracions simples</title>
+  <meta name="description" content="Anàlisi sintàctica - Identifica els complements de les oracions simples - Aplicació de referència per a l'anàlisi d'oracions simples - ARANos">
   <link rel="canonical" href="https://aranos.cat/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ARANos">
   <meta property="og:locale" content="ca_ES">
-  <meta property="og:title" content="Anàlisi sintàctica d’oracions simples en català | ARANos">
-  <meta property="og:description" content="Respon unes preguntes sobre un sintagma i descobreix quina funció sintàctica fa: subjecte, CD, CI, CC, CRV, atribut i més. Eina gratuïta en català.">
+  <meta property="og:title" content="Anàlisi sintàctica d'oracions simples - Identifica els complements de les oracions simples">
+  <meta property="og:description" content="Anàlisi sintàctica - Identifica els complements de les oracions simples - Aplicació de referència per a l'anàlisi d'oracions simples - ARANos">
   <meta property="og:url" content="https://aranos.cat/">
   <meta property="og:image" content="https://aranos.cat/img/compartir.png">
   <meta property="og:image:width" content="1200">
@@ -90,11 +90,12 @@
     <div class="in">
       <a class="logo" href="index.html">ARANos</a>
       <nav aria-label="Principal">
-        <a href="index.html#eina">Analitza</a>
+        <a href="index.html#eina">Comença l'anàlisi</a>
         <a href="funcions.html">Funcions sintàctiques</a>
         <a href="index.html#tutorial">Tutorial</a>
-        <a href="colaboradors.html">Qui l’utilitza</a>
-        <a href="#contacte">Contacte</a>
+        <a href="index.html#about">Què has de saber?</a>
+        <a href="colaboradors.html">Ells ja l'utiltzen!</a>
+        <a href="#contact">Contacta</a>
       </nav>
     </div>
   </header>
@@ -102,8 +103,8 @@
     <section class="band portada">
       <div class="in">
         <div>
-          <h1>Anàlisi sintàctica d’oracions simples</h1>
-          <p class="lead">Respon unes quantes preguntes sobre un sintagma i l’ARANos et diu quina funció fa dins de l’oració.</p>
+          <h1>Anàlisi sintàctica</h1>
+          <p class="lead">Respon per començar l'anàlisi</p>
           <div class="oracio">
             <p>Pensa en la teva oració o practica amb aquesta. Tria un sintagma:</p>
             <div class="frase" id="frase">
@@ -123,11 +124,11 @@
               <li><button type="button" data-opcio="1">No<small>Comença sense preposició.</small></button></li>
             </ul>
           </div>
-          <noscript><p class="avis">Per fer l’anàlisi cal tenir JavaScript activat. També pots consultar la <a href="funcions.html">guia de funcions sintàctiques</a>.</p></noscript>
+          <noscript><p class="avis">Aquesta pàgina necessita tenir habilitada l'execució de javascript</p></noscript>
           <ol class="cami" id="cami" aria-label="Respostes que has donat" hidden></ol>
           <div class="accions" id="accions" hidden>
+            <button type="button" id="inici">Inici</button>
             <button type="button" id="anterior">Anterior</button>
-            <button type="button" id="inici">Torna a començar</button>
           </div>
         </div>
       </div>
@@ -154,19 +155,21 @@
       </div>
     </section>
 
-    <section class="band groc" id="que-cal-saber">
+    <section class="band groc" id="about">
       <div class="in">
-        <h2>Què has de saber abans de començar?</h2>
+        <h2>Què has de saber?</h2>
         <div class="duos">
-          <p>L’ARANos (aplicació web de referència per a l’anàlisi d’oracions simples) t’ajuda a determinar la funció sintàctica dels elements d’una oració simple. A cada pregunta, tria l’opció que més s’ajusti al sintagma que analitzes. El procés es repeteix fins que arribes a la funció.</p>
-          <p>Cal que sàpigues distingir les categories lèxiques: nom, determinant, adjectiu, pronom, adverbi, verb i conjunció. També has de diferenciar els verbs transitius dels intransitius, amb l’ajuda d’un diccionari si tens dubtes, i saber passar una oració d’activa a passiva.</p>
+          <p>L’ARANos (aplicació web de referència per a l’anàlisi d’oracions simples) és una pàgina web útil per a l’anàlisi i la determinació de les funcions sintàctiques dels elements d’una oració simple. </p>
+          <p>Consisteix en el fet de respondre un seguit de preguntes relaciones amb el sintagma que es vol analitzar prement l’opció que més s’ajusti al nostre cas concret —a sota de cada pregunta hi ha dues o més respostes possibles, i cal prémer a sobre de la que considerem que és l’adequada per passar a la pantalla següent—. Aquest procés es repeteix diverses vegades fins arribar a l’opció final, en què se’ns indica quina funció té el sintagma que estudiem. </p>
+          <p>La llista de funcions que ens permet detectar l’ARANos web són les següents: <strong>complement de règim verbal (CRV)</strong>, <strong>complement circumstancial (CC)</strong>, <strong>complement agent (C. agent)</strong>, <strong>complement indirecte (CI)</strong>, <strong>complement directe (CD)</strong>, <strong>atribut (Atr.)</strong>, <strong>complement del nom (CN)</strong>, <strong>complement de l’adjectiu (C. adj.)</strong>, <strong>aposició (Ap.)</strong>, <strong>subjecte (Subj.)</strong>, <strong>subjecte pacient (Subj. pacient)</strong> i <strong>complement predicatiu (C. pred.) de subjecte i de complemente directe.</strong>.</p>
+          <p>Els coneixements previs necessaris per poder utilitzar l’ARANos són aquells que ens permetin distingir les diferents categories lèxiques existents (nom, determinant, adjectiu, pronom, adverbi, verb i conjunció). A més a més, caldrà saber diferenciar els verbs transitius dels intransitius, o emprar un diccionari com a eina complementària per poder-ho determinar en cas de dubte. També és convenient saber distingir les oracions passives de les actives, i conèixer la manera de transformar una frase d'una veu a l’altra.</p>
         </div>
       </div>
     </section>
 
     <section class="band" id="tutorial">
       <div class="in">
-        <h2>Mira com funciona</h2>
+        <h2>Vídeo tutorial</h2>
         <div class="videos">
           <a class="video" href="https://vimeo.com/124859453" data-video="https://player.vimeo.com/video/124859453?autoplay=1">Tutorial de l’ARANos</a>
           <a class="video" href="https://www.youtube.com/watch?v=G-ZgqBuBvsw" data-video="https://www.youtube-nocookie.com/embed/G-ZgqBuBvsw?autoplay=1">L’ARANos a YouTube</a>
@@ -206,11 +209,12 @@
       </div>
     </section>
   </main>
-  <footer class="band peu" id="contacte">
+  <footer class="band peu" id="contact">
     <div class="in">
       <div>
-        <h2>Contacte</h2>
-        <p>Tens algun dubte o suggeriment? Escriu-nos a <a href="mailto:info@ccdeltae.cat">info@ccdeltae.cat</a>.</p>
+        <h2>Contacta</h2>
+        <p>Tens algun dubte o suggeriment? Escriu-nos a <strong>info@ccdeltae.cat</strong>.</p>
+        <p><a class="boto" href="mailto:info@ccdeltae.cat">Envia'ns un correu</a></p>
       </div>
       <div>
         <h2>Difon el coneixement</h2>
@@ -221,7 +225,11 @@
           <li><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Faranos.cat%2F" rel="noopener">LinkedIn</a></li>
         </ul>
       </div>
-      <p class="legal">Web creat per Arnau Güell Soler i Anna Godoy López. RPI: T-0083-2015. © aranos.cat 2015</p>
+      <div>
+        <h2>Sobre el web</h2>
+        <p>Aquest web ha estat creat per Arnau Güell Soler i Anna Godoy López. RPI: T-0083-2015.</p>
+      </div>
+      <p class="legal">Copyright &copy; www.aranos.cat 2015</p>
     </div>
   </footer>
   <script src="js/aranos.js"></script>

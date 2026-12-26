@@ -37,7 +37,7 @@ var ARANOS = {
       ]
     },
     "011": {
-      "pregunta": "Aquest nom va darrere d’un altre nom?",
+      "pregunta": "Aquest nom va darrere d'un altre nom?",
       "opcions": [
         {
           "text": "Sí",
@@ -54,7 +54,7 @@ var ARANOS = {
       "opcions": [
         {
           "text": "Sí",
-          "ajuda": "Per tant, fa funció d’adjectiu.",
+          "ajuda": "Per tant, fa funció d'adjectiu.",
           "ves": "012"
         },
         {
@@ -64,7 +64,7 @@ var ARANOS = {
       ]
     },
     "0112": {
-      "pregunta": "El verb principal de l’oració és SER/ESTAR/SEMBLAR/RESULTAR?",
+      "pregunta": "El verb principal de l'oració és SER/ESTAR/SEMBLAR/RESULTAR?",
       "opcions": [
         {
           "text": "Sí",
@@ -81,12 +81,12 @@ var ARANOS = {
       "opcions": [
         {
           "text": "Sí que canvia",
-          "ajuda": "Perquè l’oració tingui sentit, també hem de passar el complement de singular a plural o de plural a singular.",
+          "ajuda": "Perquè l'oració tingui sentit, també hem de passar el complement de singular a plural o de plural a singular.",
           "ves": "011121"
         },
         {
           "text": "No canvia",
-          "ajuda": "Perquè l’oració tingui sentit, NO cal passar el complement de singular a plural o de plural a singular.",
+          "ajuda": "Perquè l'oració tingui sentit, NO cal passar el complement de singular a plural o de plural a singular.",
           "resultat": "complement-circumstancial"
         }
       ]
@@ -99,7 +99,7 @@ var ARANOS = {
           "resultat": "atribut"
         },
         {
-          "text": "Si no tenies localitzat el subjecte, busca’l. Si no el trobes, la funció del sintagma que analitzes és...",
+          "text": "Si no tenies localitzat el subjecte, busca'l. Si no el trobes, la funció del sintagma que analitzes és...",
           "resultat": "subjecte"
         }
       ]
@@ -109,31 +109,31 @@ var ARANOS = {
       "opcions": [
         {
           "text": "Sí que canvia",
-          "ajuda": "Perquè l’oració tingui sentit, també hem de passar el complement de singular a plural o de plural a singular.",
+          "ajuda": "Perquè l'oració tingui sentit, també hem de passar el complement de singular a plural o de plural a singular.",
           "ves": "011221"
         },
         {
           "text": "No canvia",
-          "ajuda": "Perquè l’oració tingui sentit, NO cal passar el complement de singular a plural o de plural a singular.",
+          "ajuda": "Perquè l'oració tingui sentit, NO cal passar el complement de singular a plural o de plural a singular.",
           "ves": "011222"
         }
       ]
     },
     "011221": {
-      "pregunta": "L’oració és activa o passiva?",
+      "pregunta": "L'oració és activa o passiva?",
       "opcions": [
         {
-          "text": "L’oració és activa",
+          "text": "L'oració és activa",
           "resultat": "subjecte"
         },
         {
-          "text": "L’oració és passiva",
+          "text": "L'oració és passiva",
           "resultat": "subjecte-pacient"
         }
       ]
     },
     "011222": {
-      "pregunta": "El sintagma que analitzes ens diu QUAN passa l’acció?",
+      "pregunta": "El sintagma que analitzes ens diu...",
       "opcions": [
         {
           "text": "SÍ ens diu QUAN",
@@ -159,11 +159,11 @@ var ARANOS = {
       ]
     },
     "0121": {
-      "pregunta": "Si eliminem aquest adjectiu, el significat del verb principal de l’oració canvia radicalment?",
+      "pregunta": "Si eliminem aquest adjectiu, el significat del verb principal de l'oració canvia radicalment?",
       "opcions": [
         {
           "text": "Sí",
-          "ajuda": "Exemple: \"trobo l’Anna estranya\" (em fa la impressió que no es comporta com sempre) no vol dir el mateix que \"trobo l’Anna\" (abans no sabia on era i ara l’he trobada).\nExemple: el verb \"considerar\" no expressa el mateix si dic \"el professor considera el treball boníssim\" (pensa que està molt ben fet) o si dic \"el professor considera el treball\" (el té en compte, se’l mira).",
+          "ajuda": "Exemple: \"trobo l'Anna estranya\" (em fa la impressió que no es comporta com sempre) no vol dir el mateix que \"trobo l'Anna\" (abans no sabia on era i ara l'he trobada).\nExemple: el verb \"considerar\" no expressa el mateix si dic \"el professor considera el treball boníssim\" (pensa que està molt ben fet) o si dic \"el professor considera el treball\" (el té en compte, se'l mira).",
           "resultat": "complement-predicatiu"
         },
         {
@@ -174,7 +174,7 @@ var ARANOS = {
       ]
     },
     "0122": {
-      "pregunta": "El verb principal de l’oració és SER/ESTAR/SEMBLAR/RESULTAR?",
+      "pregunta": "El verb principal de l'oració és SER/ESTAR/SEMBLAR/RESULTAR?",
       "opcions": [
         {
           "text": "Sí",
@@ -191,12 +191,12 @@ var ARANOS = {
       "opcions": [
         {
           "text": "Sí que canvia",
-          "ajuda": "Perquè l’oració tingui sentit, també hem de passar el complement de singular a plural o de plural a singular",
+          "ajuda": "Perquè l'oració tingui sentit, també hem de passar el complement de singular a plural o de plural a singular",
           "ves": "012211"
         },
         {
           "text": "No canvia",
-          "ajuda": "Perquè l’oració tingui sentit, NO cal passar el complement de singular a plural o de plural a singular",
+          "ajuda": "Perquè l'oració tingui sentit, NO cal passar el complement de singular a plural o de plural a singular",
           "resultat": "complement-circumstancial"
         }
       ]
@@ -209,13 +209,13 @@ var ARANOS = {
           "resultat": "atribut"
         },
         {
-          "text": "Si no tenies localitzat el subjecte, busca’l. Si no el trobes, la funció del sintagma que analitzes és...",
+          "text": "Si no tenies localitzat el subjecte, busca'l. Si no el trobes, la funció del sintagma que analitzes és...",
           "resultat": "subjecte"
         }
       ]
     },
     "013": {
-      "pregunta": "El verb principal de l’oració és SER/ESTAR/SEMBLAR/RESULTAR?",
+      "pregunta": "El verb principal de l'oració és SER/ESTAR/SEMBLAR/RESULTAR?",
       "opcions": [
         {
           "text": "Sí",
@@ -264,14 +264,14 @@ var ARANOS = {
       ]
     },
     "0221": {
-      "pregunta": "L’oració és activa o passiva?",
+      "pregunta": "L'oració és activa o passiva?",
       "opcions": [
         {
-          "text": "L’oració és activa",
+          "text": "L'oració és activa",
           "resultat": "complement-circumstancial"
         },
         {
-          "text": "L’oració és passiva",
+          "text": "L'oració es passiva",
           "ves": "02212"
         }
       ]
@@ -303,22 +303,22 @@ var ARANOS = {
       ]
     },
     "02222": {
-      "pregunta": "Si passes l’oració a passiva, el sintagma que analitzes es convertiria en el subjecte?",
+      "pregunta": "Si passes l'oració a passiva, el sintagma que analitzes es convertiria en el subjecte?",
       "opcions": [
         {
           "text": "Sí",
-          "ajuda": "Per tant, el verb de l’oració és transitiu.",
+          "ajuda": "Per tant, el verb de l'oració és transitiu.",
           "resultat": "complement-directe"
         },
         {
           "text": "No",
-          "ajuda": "Per tant, el verb de l’oració és intransitiu.",
+          "ajuda": "Per tant, el verb de l'oració és intransitiu.",
           "resultat": "complement-indirecte"
         }
       ]
     },
     "0223": {
-      "pregunta": "El verb principal de l’oració és SER/ESTAR/SEMBLAR/RESULTAR?",
+      "pregunta": "El verb principal de l'oració és SER/ESTAR/SEMBLAR/RESULTAR?",
       "opcions": [
         {
           "text": "Sí",
@@ -338,7 +338,7 @@ var ARANOS = {
           "resultat": "complement-del-nom"
         },
         {
-          "text": "Darrere d’ADJECTIU",
+          "text": "Darrere d'ADJECTIU",
           "resultat": "complement-de-l-adjectiu"
         },
         {
