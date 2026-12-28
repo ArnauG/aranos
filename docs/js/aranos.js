@@ -8,118 +8,275 @@ var ARANOS = {
       "opcions": [
         {
           "text": "Sí",
-          "ajuda": "Comença amb preposició.",
-          "ves": "02"
+          "ajuda": "Comença amb preposició. «Al», «del» i «pel» també en porten una.",
+          "ves": "A1"
         },
         {
           "text": "No",
-          "ajuda": "Comença sense preposició.",
-          "ves": "01"
+          "ajuda": "Comença sense preposició. «En» i «na» davant d'un nom de persona són articles: «En Pau canta». Si és un pronom feble, canvia'l primer pel sintagma sencer: «Li regala un llibre» → «Regala un llibre al seu germà».",
+          "ves": "B0"
         }
       ]
     },
-    "01": {
+    "A1": {
+      "pregunta": "Què complementa el sintagma que analitzes?",
+      "opcions": [
+        {
+          "text": "Un nom",
+          "ajuda": "Si substitueixes el nom per un pronom, el sintagma desapareix amb ell: «He llegit el llibre de la Marta» → «L'he llegit».",
+          "resultat": "complement-del-nom"
+        },
+        {
+          "text": "Un adjectiu",
+          "ajuda": "Si substitueixes l'adjectiu, el sintagma desapareix amb ell: «Estic content de la feina» → «Ho estic».",
+          "resultat": "complement-de-l-adjectiu"
+        },
+        {
+          "text": "El verb",
+          "ajuda": "No desapareix en cap dels dos casos. Pot anar davant o darrere del verb: «De nit estudio», «Estudio de nit». En una oració passiva («va ser escrita»), el participi forma part del verb.",
+          "ves": "A2"
+        }
+      ]
+    },
+    "A2": {
+      "pregunta": "El verb principal de l'oració és SER/ESTAR/SEMBLAR/RESULTAR?",
+      "opcions": [
+        {
+          "text": "Sí",
+          "ves": "A3"
+        },
+        {
+          "text": "No",
+          "ajuda": "En una oració passiva («va ser escrita»), el verb principal és el participi. Per tant, respon que no.",
+          "ves": "A5"
+        }
+      ]
+    },
+    "A3": {
+      "pregunta": "El sintagma diu com és, com està, què és o d'on és el subjecte?",
+      "opcions": [
+        {
+          "text": "Sí",
+          "ajuda": "Sovint es pot substituir per «ho»: «El pastís és sense sucre» → «El pastís ho és».",
+          "resultat": "atribut"
+        },
+        {
+          "text": "No",
+          "ajuda": "Diu on és, quan és, a qui... Exemple: «La Marta és a casa».",
+          "ves": "A4"
+        }
+      ]
+    },
+    "A4": {
+      "pregunta": "Es pot substituir per «li» (o per «els» en plural)?",
+      "opcions": [
+        {
+          "text": "Sí",
+          "ajuda": "«A la Marta li sembla bé».",
+          "resultat": "complement-indirecte"
+        },
+        {
+          "text": "No",
+          "resultat": "complement-circumstancial"
+        }
+      ]
+    },
+    "A5": {
+      "pregunta": "Quina preposició és?",
+      "opcions": [
+        {
+          "text": "Preposició PER",
+          "ves": "A6"
+        },
+        {
+          "text": "Preposició A",
+          "ves": "A8"
+        },
+        {
+          "text": "Preposició DE o altres preposicions",
+          "ajuda": "També «per a» i «com a».",
+          "ves": "T1"
+        }
+      ]
+    },
+    "A6": {
+      "pregunta": "L'oració és activa o passiva?",
+      "opcions": [
+        {
+          "text": "L'oració és activa",
+          "ves": "T1"
+        },
+        {
+          "text": "L'oració és passiva",
+          "ves": "A7"
+        }
+      ]
+    },
+    "A7": {
+      "pregunta": "El sintagma que analitzes et diu QUI o QUÈ fa l'acció?",
+      "opcions": [
+        {
+          "text": "Sí",
+          "ajuda": "«La casa va ser destruïda pel foc» → «El foc va destruir la casa».",
+          "resultat": "complement-agent"
+        },
+        {
+          "text": "No",
+          "ajuda": "Et diu PER QUÈ, ON, COM... Exemple: «El carrer va ser tallat per obres».",
+          "ves": "T1"
+        }
+      ]
+    },
+    "A8": {
+      "pregunta": "Es pot substituir per «li» (o per «els» en plural)?",
+      "opcions": [
+        {
+          "text": "Sí",
+          "ajuda": "Si és plural, passa'l primer a singular. «La Marta regala un llibre al seu germà» → «La Marta li regala un llibre».",
+          "resultat": "complement-indirecte"
+        },
+        {
+          "text": "No",
+          "ves": "A9"
+        }
+      ]
+    },
+    "A9": {
+      "pregunta": "Si passes l'oració a passiva, el sintagma que analitzes es convertiria en el subjecte?",
+      "opcions": [
+        {
+          "text": "Sí",
+          "ajuda": "«M'ha vist a mi» → «Jo he estat vist».",
+          "resultat": "complement-directe"
+        },
+        {
+          "text": "No",
+          "ves": "T1"
+        }
+      ]
+    },
+    "T1": {
+      "pregunta": "El sintagma diu com és o què és el subjecte o el complement directe?",
+      "opcions": [
+        {
+          "text": "Sí",
+          "ajuda": "«En Pau treballa de cambrer»: en Pau és cambrer. «El tenen per boig»: ell és boig.",
+          "resultat": "complement-predicatiu"
+        },
+        {
+          "text": "No",
+          "ajuda": "També si diu com es fa l'acció: «Parla amb calma».",
+          "ves": "T2"
+        }
+      ]
+    },
+    "T2": {
+      "pregunta": "Quina mena de preposició és?",
+      "opcions": [
+        {
+          "text": "Preposició PRÒPIA del verb",
+          "ajuda": "Si pensem en altres oracions amb aquest verb, acostuma a aparèixer la mateixa preposició: acostumar-se A, adonar-se DE.",
+          "resultat": "complement-de-regim-verbal"
+        },
+        {
+          "text": "Preposició CANVIANT",
+          "ajuda": "No hi ha una preposició que sembli que sempre va amb aquest verb. Tria també aquesta opció si el sintagma diu QUAN, ON, COM o PER QUÈ: «Vaig a Barcelona».",
+          "resultat": "complement-circumstancial"
+        }
+      ]
+    },
+    "B0": {
       "pregunta": "Quin és el nucli del sintagma que analitzes?",
       "opcions": [
         {
           "text": "Nom/pronom",
           "ajuda": "O altres categories substantivades, per exemple, amb un article al davant.",
-          "ves": "011"
+          "ves": "B1"
         },
         {
           "text": "Adjectiu",
-          "ves": "012"
+          "ves": "C1"
         },
         {
           "text": "Adverbi / locució adverbial",
-          "ves": "013"
+          "ves": "D1"
         }
       ]
     },
-    "011": {
-      "pregunta": "Aquest nom va darrere d'un altre nom?",
+    "B1": {
+      "pregunta": "Aquest nom acompanya un altre nom?",
       "opcions": [
         {
           "text": "Sí",
-          "ves": "0111"
-        },
-        {
-          "text": "No",
-          "ves": "0112"
-        }
-      ]
-    },
-    "0111": {
-      "pregunta": "Si el nom al qual acompanya canvia de gènere i/o de nombre, també canvia la paraula que analitzes?",
-      "opcions": [
-        {
-          "text": "Sí",
-          "ajuda": "Per tant, fa funció d'adjectiu.",
-          "ves": "012"
-        },
-        {
-          "text": "No",
+          "ajuda": "Si substitueixes l'altre nom per un pronom, el sintagma desapareix amb ell: «En Joan, el meu germà, viu a Vic» → «Ell viu a Vic».",
           "resultat": "aposicio"
+        },
+        {
+          "text": "No",
+          "ajuda": "Encara que hi vagi al darrere: «La Marta regala al seu germà un llibre».",
+          "ves": "B2"
         }
       ]
     },
-    "0112": {
+    "B2": {
       "pregunta": "El verb principal de l'oració és SER/ESTAR/SEMBLAR/RESULTAR?",
       "opcions": [
         {
           "text": "Sí",
-          "ves": "01121"
+          "ves": "B3"
         },
         {
           "text": "No",
-          "ves": "01122"
+          "ajuda": "En una oració passiva («va ser escrita»), el verb principal és el participi. Per tant, respon que no.",
+          "ves": "B5"
         }
       ]
     },
-    "01121": {
+    "B3": {
+      "pregunta": "Es pot substituir per «ho»?",
+      "opcions": [
+        {
+          "text": "Sí",
+          "ajuda": "«La Marta és metgessa» → «La Marta ho és».",
+          "resultat": "atribut"
+        },
+        {
+          "text": "No",
+          "ves": "B4"
+        }
+      ]
+    },
+    "B4": {
       "pregunta": "Si passes el verb de singular a plural o de plural a singular, el complement que analitzes...",
       "opcions": [
         {
           "text": "Sí que canvia",
           "ajuda": "Perquè l'oració tingui sentit, també hem de passar el complement de singular a plural o de plural a singular.",
-          "ves": "011121"
+          "resultat": "subjecte"
         },
         {
           "text": "No canvia",
-          "ajuda": "Perquè l'oració tingui sentit, NO cal passar el complement de singular a plural o de plural a singular.",
+          "ajuda": "Perquè l'oració tingui sentit, NO cal passar el complement de singular a plural o de plural a singular. Exemple: «La reunió és dilluns».",
           "resultat": "complement-circumstancial"
         }
       ]
     },
-    "011121": {
-      "pregunta": "Ja tenies localitzat el subjecte?",
-      "opcions": [
-        {
-          "text": "Si ja tenies localitzat el subjecte, la funció del sintagma que analitzes és...",
-          "resultat": "atribut"
-        },
-        {
-          "text": "Si no tenies localitzat el subjecte, busca'l. Si no el trobes, la funció del sintagma que analitzes és...",
-          "resultat": "subjecte"
-        }
-      ]
-    },
-    "01122": {
+    "B5": {
       "pregunta": "Si passes el verb de singular a plural o de plural a singular, el complement que analitzes...",
       "opcions": [
         {
           "text": "Sí que canvia",
-          "ajuda": "Perquè l'oració tingui sentit, també hem de passar el complement de singular a plural o de plural a singular.",
-          "ves": "011221"
+          "ajuda": "Perquè l'oració tingui sentit, també hem de passar el complement de singular a plural o de plural a singular. Si només serveix per cridar algú («Marta, vine aquí»), és un vocatiu i queda fora de l'eina.",
+          "ves": "B6"
         },
         {
           "text": "No canvia",
           "ajuda": "Perquè l'oració tingui sentit, NO cal passar el complement de singular a plural o de plural a singular.",
-          "ves": "011222"
+          "ves": "B7"
         }
       ]
     },
-    "011221": {
+    "B6": {
       "pregunta": "L'oració és activa o passiva?",
       "opcions": [
         {
@@ -132,217 +289,79 @@ var ARANOS = {
         }
       ]
     },
-    "011222": {
+    "B7": {
       "pregunta": "El sintagma que analitzes ens diu...",
       "opcions": [
         {
-          "text": "SÍ ens diu QUAN",
+          "text": "QUAN, ON, COM o QUANTES VEGADES",
+          "ajuda": "«Dinem a casa els diumenges».",
           "resultat": "complement-circumstancial"
         },
         {
-          "text": "NO ens diu QUAN",
+          "text": "QUÈ ÉS o QUIN CÀRREC té el subjecte o el complement directe",
+          "ajuda": "«L'han nomenada directora»: ella és directora.",
+          "resultat": "complement-predicatiu"
+        },
+        {
+          "text": "Cap de les anteriors",
+          "ajuda": "«La Marta compra un llibre». També si diu QUANT: «Ha caminat tres quilòmetres».",
           "resultat": "complement-directe"
         }
       ]
     },
-    "012": {
-      "pregunta": "Aquesta paraula va...",
-      "opcions": [
-        {
-          "text": "Darrere o davant de nom",
-          "ves": "0121"
-        },
-        {
-          "text": "Darrere de verb",
-          "ves": "0122"
-        }
-      ]
-    },
-    "0121": {
-      "pregunta": "Si eliminem aquest adjectiu, el significat del verb principal de l'oració canvia radicalment?",
+    "C1": {
+      "pregunta": "Aquest adjectiu acompanya un nom?",
       "opcions": [
         {
           "text": "Sí",
-          "ajuda": "Exemple: \"trobo l'Anna estranya\" (em fa la impressió que no es comporta com sempre) no vol dir el mateix que \"trobo l'Anna\" (abans no sabia on era i ara l'he trobada).\nExemple: el verb \"considerar\" no expressa el mateix si dic \"el professor considera el treball boníssim\" (pensa que està molt ben fet) o si dic \"el professor considera el treball\" (el té en compte, se'l mira).",
-          "resultat": "complement-predicatiu"
+          "ajuda": "Si substitueixes el nom per un pronom, l'adjectiu desapareix amb ell: «He comprat un cotxe verd» → «L'he comprat».",
+          "resultat": "complement-del-nom"
         },
         {
           "text": "No",
-          "ajuda": "Exemple: el significat del verb \"comprar\" no canvia si dic \"he comprat un cotxe verd\" o si dic \"he comprat un cotxe\".\nExemple: el significat del verb \"menjar\" és el mateix si dic \"menjo magdalenes bones\" o \"menjo magdalenes\".",
-          "resultat": "complement-del-nom"
+          "ajuda": "Es manté: «Trobo l'Anna estranya» → «La trobo estranya». Pot anar davant o darrere del verb: «Cansats, els nens arriben».",
+          "ves": "C2"
         }
       ]
     },
-    "0122": {
+    "C2": {
       "pregunta": "El verb principal de l'oració és SER/ESTAR/SEMBLAR/RESULTAR?",
       "opcions": [
         {
           "text": "Sí",
-          "ves": "01221"
+          "resultat": "atribut"
         },
         {
           "text": "No",
+          "ajuda": "En una oració passiva («va ser escrita»), el verb principal és el participi. Per tant, respon que no.",
           "resultat": "complement-predicatiu"
         }
       ]
     },
-    "01221": {
-      "pregunta": "Si passes el verb de singular a plural o de plural a singular, el complement que analitzes...",
-      "opcions": [
-        {
-          "text": "Sí que canvia",
-          "ajuda": "Perquè l'oració tingui sentit, també hem de passar el complement de singular a plural o de plural a singular",
-          "ves": "012211"
-        },
-        {
-          "text": "No canvia",
-          "ajuda": "Perquè l'oració tingui sentit, NO cal passar el complement de singular a plural o de plural a singular",
-          "resultat": "complement-circumstancial"
-        }
-      ]
-    },
-    "012211": {
-      "pregunta": "Ja tenies localitzat el subjecte?",
-      "opcions": [
-        {
-          "text": "Si ja tenies localitzat el subjecte, la funció del sintagma que analitzes és...",
-          "resultat": "atribut"
-        },
-        {
-          "text": "Si no tenies localitzat el subjecte, busca'l. Si no el trobes, la funció del sintagma que analitzes és...",
-          "resultat": "subjecte"
-        }
-      ]
-    },
-    "013": {
+    "D1": {
       "pregunta": "El verb principal de l'oració és SER/ESTAR/SEMBLAR/RESULTAR?",
       "opcions": [
         {
           "text": "Sí",
+          "ves": "D2"
+        },
+        {
+          "text": "No",
+          "resultat": "complement-circumstancial"
+        }
+      ]
+    },
+    "D2": {
+      "pregunta": "L'adverbi diu com és o com està el subjecte?",
+      "opcions": [
+        {
+          "text": "Sí",
+          "ajuda": "«La Marta està bé».",
           "resultat": "atribut"
         },
         {
           "text": "No",
-          "resultat": "complement-circumstancial"
-        }
-      ]
-    },
-    "02": {
-      "pregunta": "Quina mena de preposició és?",
-      "opcions": [
-        {
-          "text": "Preposició PRÒPIA del verb",
-          "ajuda": "Si pensem en altres oracions amb aquest verb, acostuma a aparèixer la mateixa preposició: acostumar-se A, adonar-se DE.",
-          "resultat": "complement-de-regim-verbal"
-        },
-        {
-          "text": "Preposició CANVIANT",
-          "ajuda": "No hi ha una preposició que sembli que sempre va amb aquest verb.",
-          "ves": "022"
-        }
-      ]
-    },
-    "022": {
-      "pregunta": "Quina preposició és?",
-      "opcions": [
-        {
-          "text": "Preposició PER",
-          "ves": "0221"
-        },
-        {
-          "text": "Preposició A",
-          "ves": "0222"
-        },
-        {
-          "text": "Preposició DE",
-          "ves": "0223"
-        },
-        {
-          "text": "Altres preposicions",
-          "resultat": "complement-circumstancial"
-        }
-      ]
-    },
-    "0221": {
-      "pregunta": "L'oració és activa o passiva?",
-      "opcions": [
-        {
-          "text": "L'oració és activa",
-          "resultat": "complement-circumstancial"
-        },
-        {
-          "text": "L'oració es passiva",
-          "ves": "02212"
-        }
-      ]
-    },
-    "02212": {
-      "pregunta": "Què et diu el sintagma que analitzes?",
-      "opcions": [
-        {
-          "text": "El sintagma que analitzes et diu COM",
-          "resultat": "complement-circumstancial"
-        },
-        {
-          "text": "El sintagma que analitzes et diu QUI",
-          "resultat": "complement-agent"
-        }
-      ]
-    },
-    "0222": {
-      "pregunta": "Què et diu el sintagma que analitzes?",
-      "opcions": [
-        {
-          "text": "El sintagma que analitzes et diu COM/QUAN/ON",
-          "resultat": "complement-circumstancial"
-        },
-        {
-          "text": "El sintagma que analitzes et diu QUI",
-          "ves": "02222"
-        }
-      ]
-    },
-    "02222": {
-      "pregunta": "Si passes l'oració a passiva, el sintagma que analitzes es convertiria en el subjecte?",
-      "opcions": [
-        {
-          "text": "Sí",
-          "ajuda": "Per tant, el verb de l'oració és transitiu.",
-          "resultat": "complement-directe"
-        },
-        {
-          "text": "No",
-          "ajuda": "Per tant, el verb de l'oració és intransitiu.",
-          "resultat": "complement-indirecte"
-        }
-      ]
-    },
-    "0223": {
-      "pregunta": "El verb principal de l'oració és SER/ESTAR/SEMBLAR/RESULTAR?",
-      "opcions": [
-        {
-          "text": "Sí",
-          "resultat": "atribut"
-        },
-        {
-          "text": "No",
-          "ves": "02232"
-        }
-      ]
-    },
-    "02232": {
-      "pregunta": "El sintagma que analitzes és...",
-      "opcions": [
-        {
-          "text": "Darrere o davant de NOM",
-          "resultat": "complement-del-nom"
-        },
-        {
-          "text": "Darrere d'ADJECTIU",
-          "resultat": "complement-de-l-adjectiu"
-        },
-        {
-          "text": "Darrere de VERB",
+          "ajuda": "Diu QUAN o ON: «La Marta està contenta avui», «La Marta és aquí».",
           "resultat": "complement-circumstancial"
         }
       ]
