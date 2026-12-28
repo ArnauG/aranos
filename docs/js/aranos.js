@@ -19,7 +19,7 @@ var ARANOS = {
       ]
     },
     "nucli": {
-      "pregunta": "Quin és el nucli?",
+      "pregunta": "Quin és el nucli (la paraula més important)?",
       "opcions": [
         {
           "text": "Un nom o un pronom",
